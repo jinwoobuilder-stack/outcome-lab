@@ -1,29 +1,37 @@
 # Dependencies
 node_modules/
-**/node_modules/
+frontend/node_modules/
 
 # Build outputs
-lib/*.js
-lib/*.d.ts
+dist/
+cdk.out/
+frontend/dist/
+*.js.map
+
+# TypeScript compiled output (root CDK)
 lib/**/*.js
 lib/**/*.d.ts
-cdk.out/
-dist/
-frontend/dist/
+bin/**/*.js
+bin/**/*.d.ts
 
-# Environment variables
+# Environment files
 .env
 .env.local
-.env.*.local
-**/.env
-**/.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.production.local
 
 # AWS CDK
 cdk.out/
 .cdk.staging/
 
-# TypeScript
-*.tsbuildinfo
+# Lambda layers build artifacts
+lambda/layers/*/nodejs/
+scripts/tmp/
 
 # Logs
 *.log
@@ -41,11 +49,8 @@ Thumbs.db
 *.swp
 *.swo
 
-# Lambda build artifacts
-lambda/*/dist/
-lambda/**/*.zip
-scripts/layers/
-
 # Test coverage
 coverage/
-.nyc_output/
+
+# Kiro (IDE tool)
+.kiro/
