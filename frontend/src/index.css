@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --stone-50: #fafaf9;
+    --stone-100: #f5f5f4;
+    --stone-150: #efefed;
+    --stone-200: #e7e5e4;
+    --stone-250: #ddd8d5;
+    --stone-300: #d6d3d1;
+    --stone-350: #ccc7c3;
+    --stone-400: #a8a29d;
+    --stone-450: #928c87;
+    --stone-500: #78716e;
+    --stone-550: #6f6864;
+    --stone-600: #57534e;
+    --stone-650: #4f4843;
+    --stone-700: #45403b;
+    --stone-750: #3f3935;
+    --stone-800: #292423;
+    --stone-850: #23211f;
+    --stone-900: #1c1917;
+    --stone-950: #0f0e0d;
+
+    --amber-50: #fffbeb;
+    --amber-100: #fef3c7;
+    --amber-200: #fde68a;
+    --amber-300: #fcd34d;
+    --amber-350: #fcca2a;
+    --amber-400: #fbbf24;
+    --amber-450: #fab005;
+    --amber-500: #f59e0b;
+    --amber-550: #eab308;
+    --amber-600: #d97706;
+    --amber-650: #ca8a04;
+    --amber-700: #b45309;
+    --amber-750: #a16207;
+    --amber-800: #92400e;
+    --amber-850: #78350f;
+    --amber-900: #78350f;
+
+    --transition-base: all 0.2s ease;
+    --transition-slow: all 0.3s ease;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+    }
+  }
+
+  body {
+    @apply bg-stone-950 text-stone-100 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-normal;
+  }
+
+  h1 {
+    @apply text-5xl;
+  }
+
+  h2 {
+    @apply text-4xl;
+  }
+
+  h3 {
+    @apply text-3xl;
+  }
+
+  h4 {
+    @apply text-2xl;
+  }
+
+  h5 {
+    @apply text-xl;
+  }
+
+  h6 {
+    @apply text-lg;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+    &:hover {
+      @apply text-amber-400;
+    }
+  }
+
+  button, input, textarea, select {
+    @apply transition-colors duration-200;
+  }
+
+  input, textarea, select {
+    @apply bg-stone-800 border border-stone-700 text-stone-100 placeholder-stone-500;
+    &:focus {
+      @apply outline-none border-amber-500 ring-2 ring-amber-500 ring-opacity-50;
+    }
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 rounded bg-amber-500 text-stone-950 font-medium hover:bg-amber-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded border border-stone-600 text-stone-100 font-medium hover:border-amber-500 hover:text-amber-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 rounded text-stone-400 hover:text-stone-100 font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-stone-800 border border-stone-700 rounded-lg overflow-hidden;
+  }
+
+  .card-hover {
+    @apply card hover:border-stone-600 hover:shadow-lg transition-all duration-200 cursor-pointer;
+  }
+
+  .panel {
+    @apply bg-stone-900 border border-stone-800 rounded-lg p-6;
+  }
+
+  .divider {
+    @apply border-t border-stone-700;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-stone-800 text-stone-300;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-900 text-emerald-200;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-900 text-amber-200;
+  }
+
+  .badge-error {
+    @apply badge bg-red-900 text-red-200;
+  }
+
+  .badge-info {
+    @apply badge bg-blue-900 text-blue-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 rounded bg-stone-800 border border-stone-700 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500 focus:ring-opacity-50;
+  }
+
+  .textarea-field {
+    @apply input-field font-mono text-sm resize-none;
+  }
+
+  .skeleton {
+    @apply bg-stone-800 rounded animate-pulse;
+  }
+
+  .prose-dark {
+    @apply text-stone-100;
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-stone-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-stone-700 rounded;
+  &:hover {
+    @apply bg-stone-600;
+  }
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-color: var(--stone-700) var(--stone-900);
+  scrollbar-width: thin;
+}

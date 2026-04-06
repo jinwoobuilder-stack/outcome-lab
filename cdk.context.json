@@ -1,0 +1,81 @@
+{
+  "environment": "dev",
+  "bedrockRegion": "us-east-1",
+  "bedrockModels": {
+    "opusModel": "anthropic.claude-opus-4-1-20250805-v1",
+    "sonnetModel": "anthropic.claude-sonnet-4-20250514-v1",
+    "embeddingModel": "amazon.titan-embed-text-v1"
+  },
+  "api": {
+    "corsOrigins": [
+      "http://localhost:3000",
+      "http://localhost:5173"
+    ],
+    "stageName": "dev"
+  },
+  "agentStatus": {
+    "painPointAnalysis": {
+      "enabled": true,
+      "timeout": 10,
+      "retries": 2
+    },
+    "journeyAgent": {
+      "enabled": true,
+      "model": "opusModel",
+      "timeout": 15,
+      "retries": 2
+    },
+    "personaAgent": {
+      "enabled": true,
+      "model": "sonnetModel",
+      "timeout": 12,
+      "retries": 2
+    },
+    "prdAgent": {
+      "enabled": true,
+      "model": "opusModel",
+      "timeout": 15,
+      "retries": 2
+    },
+    "researchAgent": {
+      "enabled": true,
+      "model": "sonnetModel",
+      "timeout": 15,
+      "retries": 2
+    },
+    "narrativeAgent": {
+      "enabled": true,
+      "model": "opusModel",
+      "timeout": 12,
+      "retries": 2
+    },
+    "builderAgent": {
+      "enabled": true,
+      "model": "opusModel",
+      "timeout": 20,
+      "retries": 2
+    }
+  },
+  "knowledgeBase": {
+    "collectionName": "outcome-lab-vectors",
+    "indexName": "vectors",
+    "vectorDimension": 1536,
+    "embeddingModel": "embeddingModel",
+    "chunkSize": 512,
+    "overlapSize": 50
+  },
+  "dynamodb": {
+    "billingMode": "PAY_PER_REQUEST",
+    "pointInTimeRecovery": true,
+    "streamSpecification": "NEW_AND_OLD_IMAGES"
+  },
+  "s3": {
+    "versioning": "ENABLED",
+    "encryption": "KMS"
+  },
+  "cognito": {
+    "passwordMinLength": 12,
+    "mfaRequired": true,
+    "sessionTimeout": 3600
+  }
+}

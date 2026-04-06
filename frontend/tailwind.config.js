@@ -1,0 +1,103 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        stone: {
+          50: '#fafaf9',
+          100: '#f5f5f4',
+          150: '#efefed',
+          200: '#e7e5e4',
+          250: '#ddd8d5',
+          300: '#d6d3d1',
+          350: '#ccc7c3',
+          400: '#a8a29d',
+          450: '#928c87',
+          500: '#78716e',
+          550: '#6f6864',
+          600: '#57534e',
+          650: '#4f4843',
+          700: '#45403b',
+          750: '#3f3935',
+          800: '#292423',
+          850: '#23211f',
+          900: '#1c1917',
+          950: '#0f0e0d',
+        },
+        amber: {
+          50: '#fffbeb',
+          100: '#fef3c7',
+          200: '#fde68a',
+          300: '#fcd34d',
+          350: '#fcca2a',
+          400: '#fbbf24',
+          450: '#fab005',
+          500: '#f59e0b',
+          550: '#eab308',
+          600: '#d97706',
+          650: '#ca8a04',
+          700: '#b45309',
+          750: '#a16207',
+          800: '#92400e',
+          850: '#78350f',
+          900: '#78350f',
+          950: '#451a03',
+        },
+      },
+      fontFamily: {
+        serif: ['Georgia', 'serif'],
+        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"Roboto"', '"Oxygen"', '"Ubuntu"', '"Cantarell"', '"Open Sans"', '"Helvetica Neue"', 'sans-serif'],
+        mono: ['ui-monospace', '"Cascadia Code"', '"Source Code Pro"', 'Menlo', 'Consolas', 'monospace'],
+      },
+      fontSize: {
+        xs: ['12px', { lineHeight: '16px' }],
+        sm: ['14px', { lineHeight: '20px' }],
+        base: ['16px', { lineHeight: '24px' }],
+        lg: ['18px', { lineHeight: '28px' }],
+        xl: ['20px', { lineHeight: '28px' }],
+        '2xl': ['24px', { lineHeight: '32px' }],
+        '3xl': ['30px', { lineHeight: '36px' }],
+        '4xl': ['36px', { lineHeight: '40px' }],
+        '5xl': ['48px', { lineHeight: '52px' }],
+      },
+      letterSpacing: {
+        tight: '-0.02em',
+        normal: '0em',
+        wide: '0.02em',
+      },
+      opacity: {
+        12: '0.12',
+        32: '0.32',
+        48: '0.48',
+        64: '0.64',
+      },
+      animation: {
+        'pulse-subtle': 'pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'slide-in': 'slide-in 0.3s ease-out',
+        'fade-in': 'fade-in 0.3s ease-out',
+      },
+      keyframes: {
+        'pulse-subtle': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.85' },
+        },
+        'slide-in': {
+          'from': { transform: 'translateX(-8px)', opacity: '0' },
+          'to': { transform: 'translateX(0)', opacity: '1' },
+        },
+        'fade-in': {
+          'from': { opacity: '0' },
+          'to': { opacity: '1' },
+        },
+      },
+      spacing: {
+        'safe': 'max(1rem, env(safe-area-inset-left))',
+      },
+    },
+  },
+  plugins: [],
+}
